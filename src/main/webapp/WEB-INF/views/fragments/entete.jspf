@@ -5,56 +5,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><c:out value="${empty titrePage ? 'ScolarWeb' : titrePage}"/> &ndash; ScolarWeb</title>
+    <title><c:out value="${empty titrePage ? 'ScolarWeb' : titrePage}"/> - ScolarWeb</title>
     <link rel="stylesheet" href="<c:url value='/css/style.css'/>">
 </head>
 <body>
-<header class="navbar">
-    <div class="navbar-inner">
-        <a class="brand" href="<c:url value='/etudiants'/>">
-            <span class="brand-mark" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                    <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
-                </svg>
-            </span>
-            <span>ScolarWeb</span>
-        </a>
+<header>
+    <a class="logo" href="<c:url value='/etudiants'/>">ScolarWeb</a>
 
-        <c:if test="${not empty sessionScope.utilisateur}">
-            <nav class="nav-links">
-                <a class="${navActive == 'etudiants' ? 'active' : ''}" href="<c:url value='/etudiants'/>">Étudiants</a>
-                <c:if test="${sessionScope.utilisateur.admin}">
-                    <a class="${navActive == 'filieres' ? 'active' : ''}" href="<c:url value='/filieres'/>">Filières</a>
-                    <a class="${navActive == 'modules' ? 'active' : ''}" href="<c:url value='/modules'/>">Modules</a>
-                    <a class="${navActive == 'enseignants' ? 'active' : ''}" href="<c:url value='/enseignants'/>">Enseignants</a>
-                    <a class="${navActive == 'dashboard' ? 'active' : ''}" href="<c:url value='/dashboard'/>">Tableau de bord</a>
-                </c:if>
-                <c:if test="${sessionScope.utilisateur.enseignant}">
-                    <a class="${navActive == 'notes' ? 'active' : ''}" href="<c:url value='/notes'/>">Saisie des notes</a>
-                </c:if>
-            </nav>
+    <c:if test="${not empty sessionScope.utilisateur}">
+        <nav>
+            <a class="${navActive == 'etudiants' ? 'active' : ''}" href="<c:url value='/etudiants'/>">Étudiants</a>
+            <c:if test="${sessionScope.utilisateur.admin}">
+                &nbsp;&middot;&nbsp;
+                <a class="${navActive == 'filieres' ? 'active' : ''}" href="<c:url value='/filieres'/>">Filières</a>
+                &nbsp;&middot;&nbsp;
+                <a class="${navActive == 'modules' ? 'active' : ''}" href="<c:url value='/modules'/>">Modules</a>
+                &nbsp;&middot;&nbsp;
+                <a class="${navActive == 'enseignants' ? 'active' : ''}" href="<c:url value='/enseignants'/>">Enseignants</a>
+                &nbsp;&middot;&nbsp;
+                <a class="${navActive == 'dashboard' ? 'active' : ''}" href="<c:url value='/dashboard'/>">Tableau de bord</a>
+            </c:if>
+            <c:if test="${sessionScope.utilisateur.enseignant}">
+                &nbsp;&middot;&nbsp;
+                <a class="${navActive == 'notes' ? 'active' : ''}" href="<c:url value='/notes'/>">Saisie des notes</a>
+            </c:if>
+            &nbsp;&middot;&nbsp;
+            <a class="${navActive == 'compte' ? 'active' : ''}" href="<c:url value='/mot-de-passe'/>">Mot de passe</a>
+        </nav>
 
-            <div class="user-bar">
-                <div class="user-chip">
-                    <span class="role-badge ${sessionScope.utilisateur.enseignant ? 'role-ens' : ''}">
-                        <c:out value="${sessionScope.utilisateur.role}"/>
-                    </span>
-                    <span><c:out value="${sessionScope.utilisateur.nomComplet}"/></span>
-                </div>
-                <a class="link-account ${navActive == 'compte' ? 'active' : ''}" href="<c:url value='/mot-de-passe'/>">Mot de passe</a>
-                <form class="inline-form" method="post" action="<c:url value='/logout'/>">
-                    <button type="submit" class="btn btn-outline-light">Déconnexion</button>
-                </form>
-            </div>
-        </c:if>
-    </div>
+        <span class="user-info">
+            Connecté : <c:out value="${sessionScope.utilisateur.nomComplet}"/> (<c:out value="${sessionScope.utilisateur.role}"/>)
+        </span>
+        <form method="post" action="<c:url value='/logout'/>" class="inline">
+            <button type="submit" class="btn-secondary btn-sm">Déconnexion</button>
+        </form>
+    </c:if>
 </header>
 
-<main class="container">
+<main>
     <c:if test="${not empty flashSucces}">
-        <div class="alert alert-success"><c:out value="${flashSucces}"/></div>
+        <p class="flash-succes"><c:out value="${flashSucces}"/></p>
     </c:if>
     <c:if test="${not empty flashErreur}">
-        <div class="alert alert-danger"><c:out value="${flashErreur}"/></div>
+        <p class="flash-erreur"><c:out value="${flashErreur}"/></p>
     </c:if>

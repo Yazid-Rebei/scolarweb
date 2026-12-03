@@ -1,45 +1,29 @@
 </main>
 
 <c:if test="${not empty sessionScope.utilisateur && sessionScope.utilisateur.admin}">
-    <div id="deleteModalBackdrop" class="modal-backdrop no-print" hidden
+    <div id="deleteModalBackdrop" class="modal-fond" hidden
          onclick="if (event.target === this) fermerModalSuppression();">
-        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalDeleteHeading">
-            <div class="modal-title" id="modalDeleteHeading">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                    <line x1="12" y1="9" x2="12" y2="13"/>
-                    <line x1="12" y1="17" x2="12.01" y2="17"/>
-                </svg>
-                <span>Confirmation de suppression</span>
-            </div>
-
-            <div class="modal-warning-box">
-                Vous êtes sur le point de supprimer définitivement :<br>
-                <strong id="modalDeleteLabel"></strong>
-            </div>
+        <div class="modal-boite">
+            <h2>Confirmer la suppression</h2>
+            <p>Élément à supprimer : <strong id="modalDeleteLabel"></strong></p>
 
             <form id="modalDeleteForm" method="post" action="">
                 <input type="hidden" name="action" value="supprimer">
                 <input type="hidden" id="modalDeleteId" name="id" value="">
 
-                <label class="checkbox-confirm" for="modalDeleteCheck">
+                <label class="case-confirmation" for="modalDeleteCheck">
                     <input type="checkbox" id="modalDeleteCheck" name="confirmerSuppression" value="oui" required>
-                    <span>Oui, je suis sûr de vouloir supprimer définitivement cet élément.</span>
+                    <span>Je suis sûr de vouloir supprimer cet élément.</span>
                 </label>
 
-                <div class="form-group" style="margin-bottom: 0.5rem;">
-                    <label for="modalDeletePassword">Vérification du mot de passe administrateur</label>
-                    <input type="password"
-                           id="modalDeletePassword"
-                           name="motDePasseAdmin"
-                           required
-                           placeholder="Saisissez votre mot de passe administrateur"
-                           autocomplete="current-password">
+                <div class="champ">
+                    <label for="modalDeletePassword">Mot de passe administrateur :</label>
+                    <input type="password" id="modalDeletePassword" name="motDePasseAdmin" required>
                 </div>
 
-                <div class="form-actions" style="justify-content: flex-end; margin-top: 1.15rem;">
-                    <button type="button" class="btn btn-secondary" onclick="fermerModalSuppression()">Annuler</button>
-                    <button type="submit" class="btn btn-danger-solid">Confirmer la suppression</button>
+                <div class="actions">
+                    <button type="submit" class="danger">Supprimer</button>
+                    <button type="button" class="btn-secondary" onclick="fermerModalSuppression()">Annuler</button>
                 </div>
             </form>
         </div>
@@ -47,39 +31,22 @@
 
     <script>
         function ouvrirModalSuppression(btn) {
-            var backdrop = document.getElementById('deleteModalBackdrop');
-            var form = document.getElementById('modalDeleteForm');
-            var inputId = document.getElementById('modalDeleteId');
-            var label = document.getElementById('modalDeleteLabel');
-            var check = document.getElementById('modalDeleteCheck');
-            var pwd = document.getElementById('modalDeletePassword');
-
-            form.action = btn.getAttribute('data-delete-url');
-            inputId.value = btn.getAttribute('data-delete-id');
-            label.textContent = btn.getAttribute('data-delete-label');
-            check.checked = false;
-            pwd.value = '';
-            backdrop.hidden = false;
-            pwd.focus();
+            document.getElementById('modalDeleteForm').action = btn.getAttribute('data-delete-url');
+            document.getElementById('modalDeleteId').value = btn.getAttribute('data-delete-id');
+            document.getElementById('modalDeleteLabel').textContent = btn.getAttribute('data-delete-label');
+            document.getElementById('modalDeleteCheck').checked = false;
+            document.getElementById('modalDeletePassword').value = '';
+            document.getElementById('deleteModalBackdrop').hidden = false;
+            document.getElementById('modalDeletePassword').focus();
         }
-
         function fermerModalSuppression() {
-            var backdrop = document.getElementById('deleteModalBackdrop');
-            if (backdrop) {
-                backdrop.hidden = true;
-            }
+            document.getElementById('deleteModalBackdrop').hidden = true;
         }
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                fermerModalSuppression();
-            }
-        });
     </script>
 </c:if>
 
-<footer class="footer">
-    ScolarWeb &middot; Application de gestion des filières, étudiants, modules et relevés de notes
+<footer>
+    ScolarWeb &middot; Mini-projet JEE (JSP, Servlet, JDBC &amp; Hibernate)
 </footer>
 </body>
 </html>
