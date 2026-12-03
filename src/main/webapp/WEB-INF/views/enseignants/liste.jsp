@@ -1,11 +1,12 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="titrePage" value="Enseignants" scope="request"/>
+<c:set var="navActive" value="enseignants" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/entete.jspf" %>
 
 <div class="page-header">
     <div>
-        <h1>Comptes enseignants</h1>
-        <p class="subtitle">Gestion des accès enseignants</p>
+        <h1>Corps enseignant</h1>
+        <p class="subtitle">Gestion des comptes d'accès des enseignants responsables de modules</p>
     </div>
     <a class="btn btn-primary" href="<c:url value='/enseignants?action=nouveau'/>">+ Nouvel enseignant</a>
 </div>
@@ -23,15 +24,15 @@
                             <th>Identifiant</th>
                             <th>Nom complet</th>
                             <th>Rôle</th>
-                            <th style="width: 220px;">Actions</th>
+                            <th style="width: 230px;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         <c:forEach items="${enseignants}" var="ens">
                             <tr>
                                 <td><span class="badge badge-code"><c:out value="${ens.login}"/></span></td>
-                                <td><c:out value="${ens.nomComplet}"/></td>
-                                <td><c:out value="${ens.role}"/></td>
+                                <td><strong><c:out value="${ens.nomComplet}"/></strong></td>
+                                <td><span class="badge badge-admis"><c:out value="${ens.role}"/></span></td>
                                 <td class="actions-cell">
                                     <a class="btn btn-secondary btn-sm"
                                        href="<c:url value='/enseignants'><c:param name='action' value='modifier'/><c:param name='id' value='${ens.id}'/></c:url>">

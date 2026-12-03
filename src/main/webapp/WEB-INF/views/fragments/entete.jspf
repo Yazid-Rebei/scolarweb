@@ -5,32 +5,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><c:out value="${empty titrePage ? 'ScolarWeb' : titrePage}"/> – ScolarWeb</title>
+    <title><c:out value="${empty titrePage ? 'ScolarWeb' : titrePage}"/> &ndash; ScolarWeb</title>
     <link rel="stylesheet" href="<c:url value='/css/style.css'/>">
 </head>
 <body>
 <header class="navbar">
     <div class="navbar-inner">
-        <a class="brand" href="<c:url value='/etudiants'/>">ScolarWeb</a>
+        <a class="brand" href="<c:url value='/etudiants'/>">
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+                </svg>
+            </span>
+            <span>ScolarWeb</span>
+        </a>
 
         <c:if test="${not empty sessionScope.utilisateur}">
             <nav class="nav-links">
-                <a href="<c:url value='/etudiants'/>">Étudiants</a>
+                <a class="${navActive == 'etudiants' ? 'active' : ''}" href="<c:url value='/etudiants'/>">Étudiants</a>
                 <c:if test="${sessionScope.utilisateur.admin}">
-                    <a href="<c:url value='/filieres'/>">Filières</a>
-                    <a href="<c:url value='/modules'/>">Modules</a>
-                    <a href="<c:url value='/enseignants'/>">Enseignants</a>
-                    <a href="<c:url value='/dashboard'/>">Tableau de bord</a>
+                    <a class="${navActive == 'filieres' ? 'active' : ''}" href="<c:url value='/filieres'/>">Filières</a>
+                    <a class="${navActive == 'modules' ? 'active' : ''}" href="<c:url value='/modules'/>">Modules</a>
+                    <a class="${navActive == 'enseignants' ? 'active' : ''}" href="<c:url value='/enseignants'/>">Enseignants</a>
+                    <a class="${navActive == 'dashboard' ? 'active' : ''}" href="<c:url value='/dashboard'/>">Tableau de bord</a>
                 </c:if>
                 <c:if test="${sessionScope.utilisateur.enseignant}">
-                    <a href="<c:url value='/notes'/>">Saisie des notes</a>
+                    <a class="${navActive == 'notes' ? 'active' : ''}" href="<c:url value='/notes'/>">Saisie des notes</a>
                 </c:if>
             </nav>
 
             <div class="user-bar">
-                <span class="role-badge"><c:out value="${sessionScope.utilisateur.role}"/></span>
-                <span><c:out value="${sessionScope.utilisateur.nomComplet}"/></span>
-                <a class="link-account" href="<c:url value='/mot-de-passe'/>">Mot de passe</a>
+                <div class="user-chip">
+                    <span class="role-badge ${sessionScope.utilisateur.enseignant ? 'role-ens' : ''}">
+                        <c:out value="${sessionScope.utilisateur.role}"/>
+                    </span>
+                    <span><c:out value="${sessionScope.utilisateur.nomComplet}"/></span>
+                </div>
+                <a class="link-account ${navActive == 'compte' ? 'active' : ''}" href="<c:url value='/mot-de-passe'/>">Mot de passe</a>
                 <form class="inline-form" method="post" action="<c:url value='/logout'/>">
                     <button type="submit" class="btn btn-outline-light">Déconnexion</button>
                 </form>

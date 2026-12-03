@@ -1,10 +1,11 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="titrePage" value="Modules" scope="request"/>
+<c:set var="navActive" value="modules" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/entete.jspf" %>
 
 <div class="page-header">
     <div>
-        <h1>Gestion des modules</h1>
+        <h1>Catalogue des modules</h1>
         <p class="subtitle">Configuration des matières, coefficients et enseignants responsables</p>
     </div>
     <a class="btn btn-primary" href="<c:url value='/modules?action=nouveau'/>">+ Nouveau module</a>
@@ -21,7 +22,7 @@
                     <thead>
                         <tr>
                             <th>Code</th>
-                            <th>Intitulé</th>
+                            <th>Intitulé du module</th>
                             <th>Coef.</th>
                             <th>Filière</th>
                             <th>Enseignant responsable</th>
@@ -32,16 +33,19 @@
                         <c:forEach items="${modules}" var="m">
                             <tr>
                                 <td><span class="badge badge-code"><c:out value="${m.code}"/></span></td>
-                                <td><c:out value="${m.intitule}"/></td>
-                                <td><strong>${m.coefficient}</strong></td>
-                                <td><c:out value="${m.filiere.code} – ${m.filiere.libelle}"/></td>
+                                <td><strong><c:out value="${m.intitule}"/></strong></td>
+                                <td class="tabular"><strong>${m.coefficient}</strong></td>
+                                <td>
+                                    <span class="badge badge-code"><c:out value="${m.filiere.code}"/></span>
+                                    <span style="color: var(--text-secondary); margin-left: 0.25rem;"><c:out value="${m.filiere.libelle}"/></span>
+                                </td>
                                 <td>
                                     <c:choose>
                                         <c:when test="${not empty m.enseignant}">
                                             <c:out value="${m.enseignant.nomComplet}"/>
                                         </c:when>
                                         <c:otherwise>
-                                            <span style="color: var(--muted);">Non assigné</span>
+                                            <span class="badge badge-encours">Non assigné</span>
                                         </c:otherwise>
                                     </c:choose>
                                 </td>

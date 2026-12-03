@@ -1,11 +1,13 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <c:set var="titrePage" value="Saisie des notes" scope="request"/>
+<c:set var="navActive" value="notes" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/entete.jspf" %>
 
 <div class="page-header">
     <div>
         <h1>Saisie des notes par module</h1>
-        <p class="subtitle">Sélectionnez un de vos modules responsables puis saisissez les notes sur 20</p>
+        <p class="subtitle">Sélectionnez un module dont vous êtes responsable et enregistrez les notes en un clic</p>
     </div>
     <c:if test="${not empty module}">
         <a class="btn btn-secondary"
@@ -16,13 +18,13 @@
 </div>
 
 <div class="card">
-    <h2>Mes modules responsables</h2>
+    <h2>Mes modules attribués</h2>
     <c:choose>
         <c:when test="${empty mesModules}">
             <div class="empty-state">Aucun module ne vous est actuellement attribué.</div>
         </c:when>
         <c:otherwise>
-            <div class="actions-cell">
+            <div class="module-pills">
                 <c:forEach items="${mesModules}" var="m">
                     <a class="btn ${not empty module && module.id == m.id ? 'btn-primary' : 'btn-secondary'}"
                        href="<c:url value='/notes'><c:param name='module' value='${m.id}'/></c:url>">
@@ -36,13 +38,20 @@
 
 <c:if test="${not empty module}">
     <div class="card">
-        <h2>
-            Module <c:out value="${module.code} – ${module.intitule}"/>
-            &middot; Filière <c:out value="${module.filiere.code}"/> (Coef. ${module.coefficient})
-        </h2>
-        <p class="subtitle" style="margin-bottom: 1rem;">
-            Un champ laissé vide signifie « pas encore de note » : il ne crée rien et n'efface aucune note existante.
-        </p>
+        <div class="card-header-bar">
+            <div>
+                <h2>
+                    <span class="badge badge-code"><c:out value="${module.code}"/></span>
+                    <c:out value="${module.intitule}"/>
+                </h2>
+                <p class="subtitle">
+                    Filière <c:out value="${module.filiere.code} – ${module.filiere.libelle}"/>
+                    &middot; Coefficient <strong>${module.coefficient}</strong>
+                    &middot; ${fn:length(etudiants)} étudiant(s)
+                </p>
+            </div>
+            <span class="badge badge-encours">Champ vide = aucune modification</span>
+        </div>
 
         <c:choose>
             <c:when test="${empty etudiants}">
@@ -55,18 +64,36 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Matricule</th>
-                                    <th>Nom &amp; Prénom</th>
-                                    <th>Note / 20</th>
+                                    <th style="width: 150px;">Matricule</th>
+                                    <th>Étudiant</th>
+                                    <th style="width: 220px;">Statut actuel</th>
+                                    <th style="width: 240px;">Note / 20</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <c:forEach items="${etudiants}" var="e">
                                     <tr>
-                                        <td><span class="badge badge-code"><c:out value="${e.matricule}"/></span></td>
-                                        <td><c:out value="${e.nom} ${e.prenom}"/></td>
+                                        <td class="tabular"><span class="badge badge-code"><c:out value="${e.matricule}"/></span></td>
                                         <td>
-                                            <input class="input-note"
+                                            <div class="student-identity">
+                                                <span class="avatar-circle">
+                                                    <c:out value="${fn:substring(e.prenom, 0, 1)}${fn:substring(e.nom, 0, 1)}"/>
+                                                </span>
+                                                <div><strong><c:out value="${e.nom}"/></strong> <c:out value="${e.prenom}"/></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <c:choose>
+                                                <c:when test="${not empty notes[e.id]}">
+                                                    <span class="badge badge-admis">Noté (${notes[e.id].valeur}/20)</span>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <span class="badge badge-encours">Non noté</span>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </td>
+                                        <td>
+                                            <input class="input-note ${not empty erreurs[e.id] ? 'input-invalid' : ''}"
                                                    name="note_${e.id}"
                                                    type="number"
                                                    min="0"
@@ -84,8 +111,10 @@
                         </table>
                     </div>
 
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary">Enregistrer les notes</button>
+                    <div class="form-actions" style="justify-content: flex-end;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1.4rem;">
+                            Enregistrer toutes les notes
+                        </button>
                     </div>
                 </form>
             </c:otherwise>
