@@ -36,12 +36,14 @@
                                        href="<c:url value='/filieres'><c:param name='action' value='modifier'/><c:param name='id' value='${f.id}'/></c:url>">
                                         Modifier
                                     </a>
-                                    <form class="inline-form" method="post" action="<c:url value='/filieres'/>"
-                                          onsubmit="return confirm('Confirmer la suppression de cette filière ?');">
-                                        <input type="hidden" name="action" value="supprimer">
-                                        <input type="hidden" name="id" value="${f.id}">
-                                        <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
-                                    </form>
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            data-delete-url="<c:url value='/filieres'/>"
+                                            data-delete-id="${f.id}"
+                                            data-delete-label="<c:out value='Filière ${f.code} – ${f.libelle}'/>"
+                                            onclick="ouvrirModalSuppression(this)">
+                                        Supprimer
+                                    </button>
                                 </td>
                             </tr>
                         </c:forEach>

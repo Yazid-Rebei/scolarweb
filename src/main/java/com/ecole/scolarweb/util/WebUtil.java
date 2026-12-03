@@ -26,6 +26,36 @@ public final class WebUtil {
         return true;
     }
 
+    /**
+     * Vérifie avant toute suppression par l'administrateur :
+     * 1) la confirmation explicite (case "confirmerSuppression" == "oui"),
+     * 2) l'exactitude du mot de passe administrateur (comparé en SHA-256 à la base).
+     */
+    public static boolean verifierConfirmationEtMotDePasseSuppression(HttpServletRequest req) {
+        Utilisateur sessionAdmin = getUtilisateurConnecte(req);
+        if (sessionAdmin == null || !sessionAdmin.isAdmin()) {
+            flashErreur(req, "Suppression refusée : droits administrateur requis.");
+            return false;
+        }
+        if (!"oui".equals(req.getParameter("confirmerSuppression"))) {
+            flashErreur(req, "Suppression annulée : vous devez cocher la confirmation de suppression.");
+            return false;
+        }
+        String motDePasse = req.getParameter("motDePasseAdmin");
+        if (motDePasse == null || motDePasse.isEmpty()) {
+            flashErreur(req, "Suppression refusée : veuillez saisir votre mot de passe administrateur.");
+            return false;
+        }
+        Utilisateur baseAdmin = DAOFactory.getUtilisateurDAO()
+                .findById(sessionAdmin.getId())
+                .orElse(sessionAdmin);
+        if (!PasswordUtil.sha256(motDePasse).equalsIgnoreCase(baseAdmin.getMotDePasse())) {
+            flashErreur(req, "Suppression refusée : mot de passe administrateur incorrect.");
+            return false;
+        }
+        return true;
+    }
+
     public static int lireInt(String valeur, int defaut) {
         if (valeur == null || valeur.isBlank()) {
             return defaut;

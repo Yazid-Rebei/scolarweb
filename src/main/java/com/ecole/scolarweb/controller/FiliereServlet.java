@@ -65,6 +65,10 @@ public class FiliereServlet extends HttpServlet {
         String action = Optional.ofNullable(req.getParameter("action")).orElse("enregistrer");
 
         if ("supprimer".equals(action)) {
+            if (!WebUtil.verifierConfirmationEtMotDePasseSuppression(req)) {
+                resp.sendRedirect(req.getContextPath() + "/filieres");
+                return;
+            }
             int id = WebUtil.lireInt(req.getParameter("id"), -1);
             EtudiantDAO etudiantDAO = DAOFactory.getEtudiantDAO();
             ModuleDAO moduleDAO = DAOFactory.getModuleDAO();

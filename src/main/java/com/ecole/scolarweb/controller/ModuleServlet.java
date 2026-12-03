@@ -72,6 +72,10 @@ public class ModuleServlet extends HttpServlet {
         String action = Optional.ofNullable(req.getParameter("action")).orElse("enregistrer");
 
         if ("supprimer".equals(action)) {
+            if (!WebUtil.verifierConfirmationEtMotDePasseSuppression(req)) {
+                resp.sendRedirect(req.getContextPath() + "/modules");
+                return;
+            }
             int id = WebUtil.lireInt(req.getParameter("id"), -1);
             NoteDAO noteDAO = DAOFactory.getNoteDAO();
             long nbNotes = noteDAO.compterParModule(id);

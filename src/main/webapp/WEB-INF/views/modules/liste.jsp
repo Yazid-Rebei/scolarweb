@@ -58,12 +58,14 @@
                                        href="<c:url value='/modules'><c:param name='action' value='modifier'/><c:param name='id' value='${m.id}'/></c:url>">
                                         Modifier
                                     </a>
-                                    <form class="inline-form" method="post" action="<c:url value='/modules'/>"
-                                          onsubmit="return confirm('Confirmer la suppression de ce module ?');">
-                                        <input type="hidden" name="action" value="supprimer">
-                                        <input type="hidden" name="id" value="${m.id}">
-                                        <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
-                                    </form>
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            data-delete-url="<c:url value='/modules'/>"
+                                            data-delete-id="${m.id}"
+                                            data-delete-label="<c:out value='Module ${m.code} – ${m.intitule}'/>"
+                                            onclick="ouvrirModalSuppression(this)">
+                                        Supprimer
+                                    </button>
                                 </td>
                             </tr>
                         </c:forEach>

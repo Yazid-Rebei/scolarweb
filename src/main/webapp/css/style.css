@@ -803,6 +803,88 @@ select.input-invalid:focus {
     color: var(--muted);
 }
 
+/* ==================== MODALE DE CONFIRMATION SUPPRESSION ==================== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+.modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.modal-dialog {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--danger);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 480px;
+    width: 100%;
+    padding: 1.65rem 1.75rem;
+}
+
+.modal-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--danger);
+    margin-bottom: 0.85rem;
+}
+
+.modal-warning-box {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.1rem;
+}
+
+.checkbox-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.checkbox-confirm input[type="checkbox"] {
+    margin-top: 0.2rem;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--danger);
+    flex-shrink: 0;
+}
+
+.btn-danger-solid {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+.btn-danger-solid:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+}
+
 /* ==================== PIED DE PAGE & IMPRESSION ==================== */
 .footer {
     text-align: center;

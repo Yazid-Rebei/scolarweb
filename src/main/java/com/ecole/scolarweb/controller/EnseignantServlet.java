@@ -64,6 +64,10 @@ public class EnseignantServlet extends HttpServlet {
         String action = Optional.ofNullable(req.getParameter("action")).orElse("enregistrer");
 
         if ("supprimer".equals(action)) {
+            if (!WebUtil.verifierConfirmationEtMotDePasseSuppression(req)) {
+                resp.sendRedirect(req.getContextPath() + "/enseignants");
+                return;
+            }
             int id = WebUtil.lireInt(req.getParameter("id"), -1);
             Optional<Utilisateur> opt = utilisateurDAO.findById(id);
             if (opt.isPresent() && opt.get().isEnseignant() && utilisateurDAO.delete(id)) {

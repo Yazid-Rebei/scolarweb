@@ -98,6 +98,10 @@ public class EtudiantServlet extends HttpServlet {
         String action = Optional.ofNullable(req.getParameter("action")).orElse("enregistrer");
 
         if ("supprimer".equals(action)) {
+            if (!WebUtil.verifierConfirmationEtMotDePasseSuppression(req)) {
+                resp.sendRedirect(req.getContextPath() + "/etudiants");
+                return;
+            }
             int id = WebUtil.lireInt(req.getParameter("id"), -1);
             if (etudiantDAO.delete(id)) {
                 WebUtil.flashSucces(req, "L'étudiant a été supprimé avec succès.");
