@@ -1,11 +1,25 @@
 package com.ecole.scolarweb.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "utilisateur")
 public class Utilisateur {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @Column(nullable = false, unique = true, length = 50)
     private String login;
+
+    @Column(name = "mot_de_passe", nullable = false, columnDefinition = "CHAR(64)")
     private String motDePasse;
+
+    @Column(name = "nom_complet", nullable = false, length = 100)
     private String nomComplet;
+
+    @Column(nullable = false, length = 20)
     private String role;
 
     public Utilisateur() {

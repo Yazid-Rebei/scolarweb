@@ -1,15 +1,34 @@
 package com.ecole.scolarweb.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "etudiant")
 public class Etudiant {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    // CHAR(8) en base : columnDefinition évite une erreur de validation (CHAR ≠ VARCHAR)
+    @Column(nullable = false, unique = true, columnDefinition = "CHAR(8)")
     private String matricule;
+
+    @Column(nullable = false, length = 50)
     private String nom;
+
+    @Column(nullable = false, length = 50)
     private String prenom;
+
+    @Column(nullable = false, unique = true, length = 100)
     private String email;
+
+    @Column(name = "date_naissance") // nom de colonne différent du nom Java
     private LocalDate dateNaissance;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "filiere_id") // la clé étrangère
     private Filiere filiere;
 
     public Etudiant() {
