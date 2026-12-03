@@ -9,7 +9,7 @@
     <!-- Choix de la couche d'accès aux données : "jdbc" (Partie A) ou "hibernate" (Partie B) -->
     <context-param>
         <param-name>dao.impl</param-name>
-        <param-value>jdbc</param-value> <!-- "hibernate" en partie B -->
+        <param-value>hibernate</param-value> <!-- "jdbc" en partie A -->
     </context-param>
 
     <!-- Ordre garanti des filtres : encodage UTF-8 puis contrôle d'authentification -->
