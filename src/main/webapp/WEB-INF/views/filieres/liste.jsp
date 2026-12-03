@@ -1,0 +1,54 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="titrePage" value="Filières" scope="request"/>
+<%@ include file="/WEB-INF/views/fragments/entete.jspf" %>
+
+<div class="page-header">
+    <div>
+        <h1>Gestion des filières</h1>
+        <p class="subtitle">Administration des filières de formation</p>
+    </div>
+    <a class="btn btn-primary" href="<c:url value='/filieres?action=nouveau'/>">+ Nouvelle filière</a>
+</div>
+
+<div class="card">
+    <c:choose>
+        <c:when test="${empty filieres}">
+            <div class="empty-state">Aucune filière enregistrée.</div>
+        </c:when>
+        <c:otherwise>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Libellé</th>
+                            <th style="width: 220px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <c:forEach items="${filieres}" var="f">
+                            <tr>
+                                <td><span class="badge badge-code"><c:out value="${f.code}"/></span></td>
+                                <td><c:out value="${f.libelle}"/></td>
+                                <td class="actions-cell">
+                                    <a class="btn btn-secondary btn-sm"
+                                       href="<c:url value='/filieres'><c:param name='action' value='modifier'/><c:param name='id' value='${f.id}'/></c:url>">
+                                        Modifier
+                                    </a>
+                                    <form class="inline-form" method="post" action="<c:url value='/filieres'/>"
+                                          onsubmit="return confirm('Confirmer la suppression de cette filière ?');">
+                                        <input type="hidden" name="action" value="supprimer">
+                                        <input type="hidden" name="id" value="${f.id}">
+                                        <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </c:forEach>
+                    </tbody>
+                </table>
+            </div>
+        </c:otherwise>
+    </c:choose>
+</div>
+
+<%@ include file="/WEB-INF/views/fragments/pied.jspf" %>

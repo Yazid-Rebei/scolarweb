@@ -1,0 +1,48 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${empty titrePage ? 'ScolarWeb' : titrePage}"/> – ScolarWeb</title>
+    <link rel="stylesheet" href="<c:url value='/css/style.css'/>">
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-inner">
+        <a class="brand" href="<c:url value='/etudiants'/>">ScolarWeb</a>
+
+        <c:if test="${not empty sessionScope.utilisateur}">
+            <nav class="nav-links">
+                <a href="<c:url value='/etudiants'/>">Étudiants</a>
+                <c:if test="${sessionScope.utilisateur.admin}">
+                    <a href="<c:url value='/filieres'/>">Filières</a>
+                    <a href="<c:url value='/modules'/>">Modules</a>
+                    <a href="<c:url value='/enseignants'/>">Enseignants</a>
+                    <a href="<c:url value='/dashboard'/>">Tableau de bord</a>
+                </c:if>
+                <c:if test="${sessionScope.utilisateur.enseignant}">
+                    <a href="<c:url value='/notes'/>">Saisie des notes</a>
+                </c:if>
+            </nav>
+
+            <div class="user-bar">
+                <span class="role-badge"><c:out value="${sessionScope.utilisateur.role}"/></span>
+                <span><c:out value="${sessionScope.utilisateur.nomComplet}"/></span>
+                <a class="link-account" href="<c:url value='/mot-de-passe'/>">Mot de passe</a>
+                <form class="inline-form" method="post" action="<c:url value='/logout'/>">
+                    <button type="submit" class="btn btn-outline-light">Déconnexion</button>
+                </form>
+            </div>
+        </c:if>
+    </div>
+</header>
+
+<main class="container">
+    <c:if test="${not empty flashSucces}">
+        <div class="alert alert-success"><c:out value="${flashSucces}"/></div>
+    </c:if>
+    <c:if test="${not empty flashErreur}">
+        <div class="alert alert-danger"><c:out value="${flashErreur}"/></div>
+    </c:if>
